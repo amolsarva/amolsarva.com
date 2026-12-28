@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Volley: clear Gmail from the keyboard</title>
+<meta name="description" content="A free Mac app that deals your unread Gmail five at a time. Numbers pick, one letter decides.">
+<meta property="og:title" content="Volley"><meta property="og:description" content="Clear Gmail five at a time, from the keyboard or by voice. Free for Mac."><meta property="og:image" content="https://amolsarva.com/volley/volley.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19191b);--fg:light-dark(#19191b,#f3f3f4);--line:light-dark(#d6d6da,#424248);--soft:light-dark(#f4f4f5,#232326);--dim:light-dark(#5a5a63,#a6a6af);--ac:light-dark(#1d4ed8,#7fb0ff);--on:light-dark(#fff,#111)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:64px 24px 80px}.text{max-width:660px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}h2{font-size:22px;line-height:1.3;margin:56px 0 10px}p,ul,ol{margin:0 0 14px}li{margin:0 0 8px}
+.lead{font-size:20px}.dim{color:var(--dim)}.small{font-size:15px}a{color:var(--ac)}
+.get{display:inline-block;background:var(--ac);color:var(--on);text-decoration:none;font-weight:600;border-radius:10px;padding:13px 22px;margin:10px 0 10px}.get:hover{filter:brightness(1.1)}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+kbd{font:600 14px ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--soft)}
+img{display:block;width:100%;height:auto;margin:44px 0 0;border:1px solid var(--line);border-radius:12px}
+</style></head><body><main>
+<div class="text">
+<h1>Clear Gmail five emails at a time</h1>
+<p class="lead">Volley is a Mac app that boils each unread email down to one line. Numbers pick, one letter decides, and the next five appear.</p>
+<a class="get" href="/downloads/volley/Volley-0.7.1.dmg">Download Volley for Mac</a>
+<p class="dim small">Free. Version 0.7.1, for macOS 14 or later, Apple silicon and Intel.</p>
+</div>
+<img src="volley.png" width="2240" height="1480" alt="Volley showing five emails, each with a one-line summary and a suggested action, and a row of one-letter commands below">
+<div class="text">
+<h2>How it plays</h2>
+<p><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> <kbd>X</kbd> archives the first three. <kbd>S</kbd> stars the other two. If you agree with every suggestion, press <kbd>Space</kbd>. <kbd>Z</kbd> undoes.</p>
+<p>You can also say it: “one two archive, star the rest”. Volley listens only while it’s the app in front, and your Mac turns the sound into text without sending it anywhere. Press <kbd>V</kbd> to mute.</p>
+<p>Suggestions learn from what you do. Newsletters, receipts and people come in separate piles, and similar mail comes together.</p>
+<h2>What you need</h2>
+<ul>
+<li>A Gmail or Google Workspace address with 2-Step Verification on. Volley signs in with a Google app password, which some Workspace admins turn off.</li>
+<li>An OpenAI key, if you want summaries and AI suggestions. You pay OpenAI for what you use. Without one, Volley sorts by simple rules and shows subject lines.</li>
+</ul>
+<p>To look around first, choose <b>Try it with made-up mail</b> when it opens.</p>
+<h2>Your mail and your privacy</h2>
+<ul>
+<li>Volley has no server and no tracking. It connects from your Mac to Gmail and, if you add a key, to OpenAI.</li>
+<li>With a key, OpenAI gets the sender, recipients, subject, labels and first 900 characters of each unread inbox email, and some of your recent choices. For a written reply, it gets up to 12,000 characters of the conversation. Volley asks OpenAI not to store the responses.</li>
+<li>Your app password stays in your Mac’s keychain. A copy of your inbox text is kept in a folder only your Mac account can read.</li>
+<li>The AI only suggests. Nothing is archived, trashed or sent until you say so, and sending needs a <kbd>Y</kbd>. Volley never deletes mail for good.</li>
+<li>Unsubscribing contacts the sender’s own link and can’t be undone.</li>
+</ul>
+<h2>Install</h2>
+<ol><li>Open the download and drag Volley to Applications.</li><li>Open Volley. macOS blocks it the first time, because Apple hasn’t checked this version yet. Choose <b>Done</b>, go to System Settings ▸ Privacy &amp; Security, scroll down and choose <b>Open Anyway</b>. You only do this once per version.</li><li>Choose <b>Create an app password</b>, and paste the 16 letters Google gives you.</li></ol>
+<p class="dim small" style="margin-top:56px">Made by <a href="/">Amol Sarva</a>. More in <a href="/scripts">Amol’s App Store</a>. Provided as is, without warranty. Volley isn’t connected with Google or OpenAI. Gmail is a trademark of Google LLC.</p>
+</div></main></body></html>

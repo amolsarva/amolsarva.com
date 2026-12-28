@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rally: write to many people, one at a time</title>
+<meta name="description" content="Rally is a Mac command center for personal messages. Pick people, write once or tailor each message, and see who wrote back.">
+<meta property="og:title" content="Rally"><meta property="og:description" content="Rally is a Mac command center for personal messages. Pick people, write once or tailor each message, and see who wrote back."><meta property="og:image" content="https://amolsarva.com/rally/rally.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19191b);--fg:light-dark(#19191b,#f3f3f4);--line:light-dark(#d6d6da,#424248);--soft:light-dark(#f4f4f5,#232326);--dim:light-dark(#5a5a63,#a6a6af);--ac:light-dark(#1d4ed8,#7fb0ff);--on:light-dark(#fff,#111)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:64px 24px 80px}.text{max-width:660px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}h2{font-size:22px;line-height:1.3;margin:56px 0 10px}p,ul,ol{margin:0 0 14px}li{margin:0 0 8px}
+.lead{font-size:20px}.dim{color:var(--dim)}.small{font-size:15px}a{color:var(--ac)}
+.get{display:inline-block;background:var(--ac);color:var(--on);text-decoration:none;font-weight:600;border-radius:10px;padding:13px 22px;margin:10px 0 10px}.get:hover{filter:brightness(1.1)}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+kbd{font:600 14px ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--soft)}
+img{display:block;width:100%;height:auto;margin:44px 0 0;border:1px solid var(--line);border-radius:12px}
+</style></head><body><main>
+<div class="text">
+<h1>Write to many people, one at a time</h1>
+<p class="lead">Rally is a Mac command center for personal messages. Pick people, write once or tailor each message, and see who wrote back.</p>
+<a class="get" href="/downloads/rally/Rally-0.4.0.dmg">Download Rally for Mac</a>
+<p class="dim small">Free. Version 0.4.0, for macOS 14 or later, Apple silicon and Intel.</p>
+</div>
+<img src="rally.png" width="2480" height="1640" alt="Rally showing a new year message and the version each of three made-up people would get">
+<div class="text">
+<h2>How it works</h2>
+<ul>
+<li><b>Find people</b> by name, by something you talked about, or by how long it’s been.</li>
+<li><b>Write</b> one message with their name filled in, or type the gist and have each person’s written for them. You see every message before it goes, and can edit it or leave it out.</li>
+<li><b>Send</b> by Messages, one at a time. WhatsApp opens with the message filled in and you press send. Email goes to your Gmail drafts through Volley.</li>
+<li><b>Track</b> who wrote back within two weeks.</li>
+</ul>
+<h2>What stops mistakes</h2>
+<p>A dry run goes through the whole list without contacting anyone. Real sends ask first, with the count. Group chats are never included, nobody gets the same campaign twice, and a message with an unfilled [blank] can’t go.</p>
+<h2>What you need</h2>
+<ul>
+<li><a href="/dunbar/">Dunbar</a>, free. Rally works from the list of people it builds.</li>
+<li>For email, <a href="/volley/">Volley</a>, free, with your Gmail set up.</li>
+<li>To have each message written for you, an OpenAI key, which you add in Volley’s settings. You pay OpenAI for what you use. Everything else works without one.</li>
+</ul>
+<h2>Your privacy</h2>
+<ul>
+<li>Rally has no server and no tracking. Your messages are read on your Mac.</li>
+<li>If you choose to tailor messages, OpenAI gets the gist, the person’s name and company, up to 70 of your messages with them, and up to 10 emails from each inbox if you include email. Lines that look like codes, passwords or account numbers are left out. An optional web search gets only their name, company, website, city and field.</li>
+</ul>
+<h2>Install</h2>
+<ol><li>Open the download and drag Rally to Applications.</li><li>Open Rally. macOS blocks it the first time, because Apple hasn’t checked this version yet. Choose <b>Done</b>, go to System Settings ▸ Privacy &amp; Security, scroll down and choose <b>Open Anyway</b>. You only do this once per version.</li><li>Turn on Rally in System Settings ▸ Privacy &amp; Security ▸ Full Disk Access, then quit and reopen it. macOS requires this for any app that reads Messages.</li><li>The first real send asks to let Rally control Messages.</li></ol>
+<p class="dim small" style="margin-top:56px">Made by <a href="/">Amol Sarva</a>. More in <a href="/scripts">Amol’s App Store</a>. Provided as is, without warranty. Rally isn’t connected with Apple, WhatsApp, Google or OpenAI.</p>
+</div></main></body></html>

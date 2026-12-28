@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dunbar: who you’re actually close to</title>
+<meta name="description" content="Dunbar is a Mac app that ranks your relationships from how you message people, then learns from your corrections.">
+<meta property="og:title" content="Dunbar"><meta property="og:description" content="Dunbar is a Mac app that ranks your relationships from how you message people, then learns from your corrections."><meta property="og:image" content="https://amolsarva.com/dunbar/dunbar.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#19191b);--fg:light-dark(#19191b,#f3f3f4);--line:light-dark(#d6d6da,#424248);--soft:light-dark(#f4f4f5,#232326);--dim:light-dark(#5a5a63,#a6a6af);--ac:light-dark(#1d4ed8,#7fb0ff);--on:light-dark(#fff,#111)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:64px 24px 80px}.text{max-width:660px}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.08;letter-spacing:-.02em;margin:0 0 16px;text-wrap:balance}h2{font-size:22px;line-height:1.3;margin:56px 0 10px}p,ul,ol{margin:0 0 14px}li{margin:0 0 8px}
+.lead{font-size:20px}.dim{color:var(--dim)}.small{font-size:15px}a{color:var(--ac)}
+.get{display:inline-block;background:var(--ac);color:var(--on);text-decoration:none;font-weight:600;border-radius:10px;padding:13px 22px;margin:10px 0 10px}.get:hover{filter:brightness(1.1)}a:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+kbd{font:600 14px ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--soft)}
+img{display:block;width:100%;height:auto;margin:44px 0 0;border:1px solid var(--line);border-radius:12px}
+</style></head><body><main>
+<div class="text">
+<h1>Who are you actually close to?</h1>
+<p class="lead">Dunbar is a Mac app that ranks your relationships from how you message people, then learns from your corrections.</p>
+<a class="get" href="/downloads/dunbar/Dunbar-0.1.0.dmg">Download Dunbar for Mac</a>
+<p class="dim small">Free. Version 0.1.0, for macOS 14 or later, Apple silicon and Intel.</p>
+</div>
+<img src="dunbar.png" width="2240" height="1480" alt="Dunbar showing one made-up person with their message history, reasons for and against being close, and a score">
+<div class="text">
+<h2>How it works</h2>
+<p>It shows one person at a time with its evidence and a score. Press letters for why that’s right or wrong, change the score if you like, and press <kbd>Return</kbd>.</p>
+<p>After 20 scores it starts adjusting everyone else, but only if that predicts your own scores better than its starting formula did. Your score always wins.</p>
+<p>It’s named for Robin Dunbar, who proposed that people can keep up about 150 relationships.</p>
+<h2>Your privacy</h2>
+<ul>
+<li>Everything stays on your Mac. There is no server, account or tracking.</li>
+<li>It reads who, when and which direction from Messages and WhatsApp, and names from Contacts. For people with no name, it also looks through your messages for one, such as “Hi Dana”. It reads no other message text.</li>
+<li>Gmail is optional. Dunbar reads addresses, dates and mailing-list headers, and keeps only totals per person.</li>
+<li>It never changes or sends anything.</li>
+</ul>
+<h2>Install</h2>
+<ol><li>Open the download and drag Dunbar to Applications.</li><li>Open Dunbar. macOS blocks it the first time, because Apple hasn’t checked this version yet. Choose <b>Done</b>, go to System Settings ▸ Privacy &amp; Security, scroll down and choose <b>Open Anyway</b>. You only do this once per version.</li><li>Turn on Dunbar in System Settings ▸ Privacy &amp; Security ▸ Full Disk Access, then quit and reopen it. macOS requires this for any app that reads Messages.</li><li>Choose <b>Build my list</b>, or <b>Try it with made-up people</b> to look around first.</li></ol>
+<p class="dim small" style="margin-top:56px">Made by <a href="/">Amol Sarva</a>. More in <a href="/scripts">Amol’s App Store</a>. Provided as is, without warranty. Dunbar isn’t connected with Apple, WhatsApp, Google or OpenAI.</p>
+</div></main></body></html>
