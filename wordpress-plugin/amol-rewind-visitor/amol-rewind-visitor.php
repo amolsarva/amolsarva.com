@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Amol 2026 Visitor Registry
  * Description: Private, email-only visitor notes for the 2026 lookback.
- * Version: 1.0.0
+ * Version: 1.1.0
  * Author: Amol Sarva
  */
 
@@ -28,7 +28,16 @@ function amol_rewind_sign(WP_REST_Request $request) {
         return new WP_REST_Response(array('ok' => true), 200); // Quietly discard bots.
     }
 
-    $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+    // Behind Cloudflare REMOTE_ADDR is an edge address shared by many visitors.
+    $ip = isset($_SERVER['HTTP_CF_CONNECTING_IP']) ? (string) $_SERVER['HTTP_CF_CONNECTING_IP'] : '';
+    if (!filter_var($ip, FILTER_VALIDATE_IP)) {
+        $ip = isset($_SERVER['REMOTE_ADDR']) ? (string) $_SERVER['REMOTE_ADDR'] : '';
+    }
+    $total = (int) get_transient('amol_rewind_total');
+    if ($total >= 200) {
+        return new WP_Error('too_many_visits', 'Please try again later.', array('status' => 429));
+    }
+    set_transient('amol_rewind_total', $total + 1, HOUR_IN_SECONDS);
     $key = 'amol_rewind_' . hash_hmac('sha256', $ip, wp_salt('nonce'));
     $attempts = (int) get_transient($key);
     if ($attempts >= 5) {
@@ -64,9 +73,30 @@ function amol_rewind_sign(WP_REST_Request $request) {
         '',
         $note,
     ));
+    // SMTP applies to this message only; other WordPress mail is unaffected.
+    add_action('phpmailer_init', 'amol_rewind_smtp', 999);
     $sent = wp_mail('amol@lifex.vc', '2026 visit' . ($rank ? ' #' . $rank : ''), $body);
+    remove_action('phpmailer_init', 'amol_rewind_smtp', 999);
     if (!$sent) {
         return new WP_Error('mail_failed', 'The note could not be sent. Please try again later.', array('status' => 503));
     }
     return new WP_REST_Response(array('ok' => true), 200);
+}
+
+// Credentials live only on the server, in amol-smtp-config.php beside wp-config.php.
+function amol_rewind_smtp($mailer) {
+    $file = ABSPATH . 'amol-smtp-config.php';
+    $config = is_readable($file) ? include $file : null;
+    if (!is_array($config)) {
+        return;
+    }
+    $mailer->isSMTP();
+    $mailer->Host = $config['host'];
+    $mailer->Port = (int) $config['port'];
+    $mailer->SMTPAuth = true;
+    $mailer->SMTPSecure = 'tls';
+    $mailer->Username = $config['username'];
+    $mailer->Password = $config['password'];
+    $mailer->Timeout = 15;
+    $mailer->setFrom($config['from'], '2026 visitor registry', true);
 }
