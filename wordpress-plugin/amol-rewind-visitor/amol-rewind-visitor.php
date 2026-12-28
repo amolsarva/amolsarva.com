@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Amol 2026 Visitor Registry
  * Description: Private, email-only visitor notes for the 2026 lookback.
- * Version: 1.1.0
+ * Version: 1.1.1
  * Author: Amol Sarva
  */
 
@@ -75,7 +75,7 @@ function amol_rewind_sign(WP_REST_Request $request) {
     ));
     // SMTP applies to this message only; other WordPress mail is unaffected.
     add_action('phpmailer_init', 'amol_rewind_smtp', 999);
-    $sent = wp_mail('amol@lifex.vc', '2026 visit' . ($rank ? ' #' . $rank : ''), $body);
+    $sent = wp_mail('a@sarva.co', '2026 visit' . ($rank ? ' #' . $rank : ''), $body);
     remove_action('phpmailer_init', 'amol_rewind_smtp', 999);
     if (!$sent) {
         return new WP_Error('mail_failed', 'The note could not be sent. Please try again later.', array('status' => 503));
