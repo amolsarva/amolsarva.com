@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Amol 2026 Visitor Registry
- * Description: Private, email-only visitor notes for the 2026 lookback.
- * Version: 1.1.1
+ * Description: Visitor notes and personal-link visit alerts for the 2026 lookback. Visit table: Tools > 2026 visits.
+ * Version: 1.2.0
  * Author: Amol Sarva
  */
 
@@ -14,6 +14,11 @@ add_action('rest_api_init', function () {
     register_rest_route('amol-rewind/v1', '/sign', array(
         'methods' => 'POST',
         'callback' => 'amol_rewind_sign',
+        'permission_callback' => '__return_true',
+    ));
+    register_rest_route('amol-rewind/v1', '/visit', array(
+        'methods' => 'POST',
+        'callback' => 'amol_rewind_visit',
         'permission_callback' => '__return_true',
     ));
 });
@@ -99,4 +104,69 @@ function amol_rewind_smtp($mailer) {
     $mailer->Password = $config['password'];
     $mailer->Timeout = 15;
     $mailer->setFrom($config['from'], '2026 visitor registry', true);
+}
+
+function amol_rewind_table() {
+    global $wpdb;
+    return $wpdb->prefix . 'amol_rewind_visits';
+}
+
+// A personal link was opened: log it and send a one-line alert. Refreshes within 30 minutes count once.
+function amol_rewind_visit(WP_REST_Request $request) {
+    global $wpdb;
+    $ok = new WP_REST_Response(array('ok' => true), 200);
+    $origin = isset($_SERVER['HTTP_ORIGIN']) ? untrailingslashit((string) $_SERVER['HTTP_ORIGIN']) : '';
+    if (!in_array($origin, array('https://amolsarva.com', 'https://www.amolsarva.com'), true)) {
+        return new WP_Error('origin_forbidden', 'Not available here.', array('status' => 403));
+    }
+    $rank = filter_var($request->get_param('rank'), FILTER_VALIDATE_INT, array('options' => array('min_range' => 1, 'max_range' => 1000)));
+    if (!$rank) {
+        return new WP_Error('invalid_visit', 'Unknown visit.', array('status' => 400));
+    }
+    $name = mb_substr(sanitize_text_field((string) $request->get_param('name')), 0, 40);
+    $seen = 'amol_rewind_seen_' . md5($rank . '|' . $name);
+    $total = (int) get_transient('amol_rewind_visit_total');
+    if (get_transient($seen) || $total >= 500) {
+        return $ok;
+    }
+    set_transient($seen, 1, 30 * MINUTE_IN_SECONDS);
+    set_transient('amol_rewind_visit_total', $total + 1, HOUR_IN_SECONDS);
+
+    $table = amol_rewind_table();
+    if (get_option('amol_rewind_db') !== '1') {
+        $wpdb->query("CREATE TABLE IF NOT EXISTS $table (id bigint unsigned NOT NULL AUTO_INCREMENT PRIMARY KEY, visited datetime NOT NULL, visitor_rank int NOT NULL, name varchar(40) NOT NULL DEFAULT '', KEY visitor_rank (visitor_rank)) " . $wpdb->get_charset_collate());
+        update_option('amol_rewind_db', '1', false);
+    }
+    $wpdb->insert($table, array('visited' => gmdate('Y-m-d H:i:s'), 'visitor_rank' => $rank, 'name' => $name), array('%s', '%d', '%s'));
+    $visits = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $table WHERE visitor_rank = %d AND name = %s", $rank, $name));
+
+    $who = $name ? "$name (#$rank)" : "#$rank";
+    add_action('phpmailer_init', 'amol_rewind_smtp', 999);
+    wp_mail('a@sarva.co', "2026 click: $who", "$who opened your 2026 page. Visit $visits from this link.");
+    remove_action('phpmailer_init', 'amol_rewind_smtp', 999);
+    return $ok;
+}
+
+add_action('admin_menu', function () {
+    add_management_page('2026 visits', '2026 visits', 'manage_options', 'amol-rewind-visits', 'amol_rewind_admin');
+});
+
+function amol_rewind_admin() {
+    global $wpdb;
+    $rows = array();
+    if (get_option('amol_rewind_db') === '1') {
+        $table = amol_rewind_table();
+        $rows = $wpdb->get_results("SELECT visitor_rank, name, COUNT(*) AS visits, MIN(visited) AS first_visit, MAX(visited) AS last_visit FROM $table GROUP BY visitor_rank, name ORDER BY last_visit DESC");
+    }
+    echo '<div class="wrap"><h1>2026 visits</h1><p>' . count($rows) . ' visitors, ' . array_sum(wp_list_pluck($rows, 'visits')) . ' visits. Times are New York.</p>';
+    echo '<table class="widefat striped"><thead><tr><th>Rank</th><th>Name</th><th>Visits</th><th>First</th><th>Last</th></tr></thead><tbody>';
+    $tz = new DateTimeZone('America/New_York');
+    foreach ($rows as $row) {
+        echo '<tr><td>#' . (int) $row->visitor_rank . '</td><td>' . esc_html($row->name) . '</td><td>' . (int) $row->visits . '</td>';
+        foreach (array($row->first_visit, $row->last_visit) as $time) {
+            echo '<td>' . esc_html(wp_date('M j, g:i a', strtotime($time . ' UTC'), $tz)) . '</td>';
+        }
+        echo '</tr>';
+    }
+    echo '</tbody></table></div>';
 }
